@@ -1,0 +1,80 @@
+<view class="container">
+  <!-- 订单信息 -->
+  <view class="order-info">
+    <view class="info-title">订单信息</view>
+    <view class="info-item">
+      <text class="label">参观日期</text>
+      <text class="value">{{visitDate}}</text>
+    </view>
+    <view class="info-item">
+      <text class="label">参观场次</text>
+      <text class="value">{{sessionName}}</text>
+    </view>
+    <view class="info-item">
+      <text class="label">票种</text>
+      <text class="value">{{ticketTypeName}}</text>
+    </view>
+    <view class="info-item">
+      <text class="label">数量</text>
+      <text class="value">{{quantity}}张</text>
+    </view>
+    <view class="info-item total">
+      <text class="label">合计金额</text>
+      <text class="value price">¥{{totalPrice}}</text>
+    </view>
+  </view>
+
+  <!-- 游客信息 -->
+  <view class="visitor-form">
+    <view class="form-title">游客信息</view>
+
+    <!-- 选择个人信息 -->
+    <view class="profile-selector" wx:if="{{profileList.length > 0}}">
+      <picker mode="selector" range="{{profileList}}" range-key="name" bindchange="onPickerChange" value="{{selectedProfileIndex}}">
+        <view class="picker-btn">
+          <text wx:if="{{selectedProfileIndex >= 0}}">当前选择：{{profileList[selectedProfileIndex].name}}</text>
+          <text wx:else class="placeholder">选择已保存的个人信息</text>
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+      <view class="clear-btn" wx:if="{{selectedProfileIndex >= 0}}" bindtap="onClearProfile">清除</view>
+    </view>
+
+    <!-- 添加个人信息入口 -->
+    <view class="add-profile-tip" wx:if="{{profileList.length === 0}}" bindtap="goToProfile">
+      <text>💡 添加个人信息，购票时一键填充</text>
+      <text class="link">去添加</text>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">姓名 <text class="required">*</text></text>
+      <input class="form-input" placeholder="请输入游客姓名" value="{{visitorName}}" bindinput="onNameInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">手机号 <text class="required">*</text></text>
+      <input class="form-input" type="number" placeholder="请输入手机号" value="{{visitorPhone}}" bindinput="onPhoneInput" maxlength="11" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">身份证号</text>
+      <input class="form-input" placeholder="请输入身份证号（选填）" value="{{visitorIdCard}}" bindinput="onIdCardInput" maxlength="18" />
+    </view>
+  </view>
+
+  <!-- 预约须知 -->
+  <view class="notice">
+    <checkbox-group bindchange="onAgreeChange">
+      <label class="checkbox-label">
+        <checkbox value="agreed" checked="{{agreed}}" color="#8B0000" />
+        <text>我已阅读并同意</text>
+        <text class="link">《预约购票须知》</text>
+      </label>
+    </checkbox-group>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <view class="submit-btn {{agreed ? '' : 'disabled'}}" bindtap="onSubmit">提交订单</view>
+  </view>
+</view>

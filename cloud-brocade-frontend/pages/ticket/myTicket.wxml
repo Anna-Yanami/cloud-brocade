@@ -1,0 +1,115 @@
+<view class="container">
+  <!-- 未登录状态 -->
+  <view class="not-logged-in" wx:if="{{!isLoggedIn}}">
+    <image src="/assets/icons/empty.png" class="empty-icon"/>
+    <text class="empty-text">请先登录后查看门票</text>
+    <view class="login-btn" bindtap="goToLogin">去登录</view>
+  </view>
+
+  <!-- 已登录状态 -->
+  <block wx:if="{{isLoggedIn}}">
+    <!-- 支付成功页面 -->
+    <view class="success-page" wx:if="{{showSuccess}}">
+      <view class="success-icon">✓</view>
+      <text class="success-title">支付成功</text>
+      <text class="success-subtitle">门票已购买成功，请按时参观</text>
+
+      <view class="success-order-card" wx:if="{{successOrder}}">
+        <view class="card-item">
+          <text class="card-label">参观日期</text>
+          <text class="card-value">{{successOrder.visitDate}}</text>
+        </view>
+        <view class="card-item">
+          <text class="card-label">场次</text>
+          <text class="card-value">{{successOrder.sessionName}}</text>
+        </view>
+        <view class="card-item">
+          <text class="card-label">票种</text>
+          <text class="card-value">{{successOrder.ticketTypeName}} x{{successOrder.quantity}}</text>
+        </view>
+        <view class="card-item">
+          <text class="card-label">核销码</text>
+          <text class="card-value code">{{successOrder.qrCode}}</text>
+        </view>
+      </view>
+
+      <view class="success-btn" bindtap="onViewSuccessOrder">查看我的门票</view>
+    </view>
+
+    <!-- 正常订单页面 -->
+    <block wx:if="{{!showSuccess}}">
+      <!-- Tab切换 -->
+      <view class="tabs">
+        <view class="tab {{currentTab === 'all' ? 'active' : ''}}" bindtap="onTabChange" data-tab="all">全部</view>
+        <view class="tab {{currentTab === 'pending' ? 'active' : ''}}" bindtap="onTabChange" data-tab="pending">待支付</view>
+        <view class="tab {{currentTab === 'paid' ? 'active' : ''}}" bindtap="onTabChange" data-tab="paid">已支付</view>
+      </view>
+
+      <!-- 加载中 -->
+      <view class="loading" wx:if="{{loading}}">
+        <text>加载中...</text>
+      </view>
+
+      <!-- 订单列表 -->
+      <view class="order-list" wx:if="{{!loading}}">
+        <view class="order-card" wx:for="{{filteredOrders}}" wx:key="id">
+          <view class="order-header">
+            <text class="order-no">{{item.orderNo}}</text>
+            <text class="order-status status-{{item.statusClass}}">{{item.statusText}}</text>
+          </view>
+          <view class="order-body">
+            <view class="order-row">
+              <text class="row-label">参观日期：</text>
+              <text class="row-value">{{item.visitDate}}</text>
+            </view>
+            <view class="order-row">
+              <text class="row-label">参观场次：</text>
+              <text class="row-value">{{item.sessionName}}</text>
+            </view>
+            <view class="order-row">
+              <text class="row-label">票种：</text>
+              <text class="row-value">{{item.ticketTypeName}} x{{item.quantity}}</text>
+            </view>
+            <view class="order-row">
+              <text class="row-label">金额：</text>
+              <text class="row-value price">¥{{item.totalAmount}}</text>
+            </view>
+            <view class="order-row" wx:if="{{item.status === 'paid'}}">
+              <text class="row-label">核销码：</text>
+              <text class="row-value code">{{item.qrCode}}</text>
+            </view>
+          </view>
+          <view class="order-footer" wx:if="{{item.status === 'pending'}}">
+            <view class="action-btn cancel" bindtap="onCancelOrder" data-id="{{item.id}}">取消订单</view>
+            <view class="action-btn pay" bindtap="onContinuePay" data-id="{{item.id}}">立即支付</view>
+          </view>
+        </view>
+
+        <!-- 空状态 -->
+        <view class="empty" wx:if="{{filteredOrders.length === 0}}">
+          <image src="/assets/icons/empty.png" class="empty-icon"/>
+          <text class="empty-text">暂无门票订单</text>
+        </view>
+      </view>
+
+      <!-- 支付弹窗 -->
+      <view class="payment-modal" wx:if="{{showPayment}}">
+        <view class="payment-mask" bindtap="onClosePayment"/>
+        <view class="payment-content">
+          <view class="payment-header">
+            <text class="payment-title">扫码支付</text>
+            <text class="payment-close" bindtap="onClosePayment">×</text>
+          </view>
+          <view class="payment-body">
+            <text class="payment-amount">支付金额: ¥{{currentOrder.totalAmount}}</text>
+            <image src="{{paymentQrUrl}}" mode="aspectFit" class="payment-qr"/>
+            <text class="payment-tip">请使用微信扫码支付</text>
+          </view>
+          <view class="payment-footer">
+            <view class="complete-btn" bindtap="onPaymentComplete">我已完成支付</view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </block>
+</view>

@@ -1,0 +1,37 @@
+<view class="container" wx:if="{{brocade}}">
+  <!-- 图片展示 -->
+  <view class="image-section">
+    <image src="{{brocade.imageUrl}}" mode="aspectFill" class="detail-image" bindtap="onPreviewImage"/>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="info-section">
+    <view class="name-row">
+      <text class="brocade-name">{{brocade.name}}</text>
+      <text class="brocade-category">{{brocade.category}}</text>
+    </view>
+
+    <!-- 标签 -->
+    <view class="tags-row" wx:if="{{brocade.tags}}">
+      <text class="tag" wx:for="{{brocade.tags.split(',')}}" wx:key="index">{{item}}</text>
+    </view>
+
+    <!-- 描述 -->
+    <view class="section">
+      <text class="section-title">详细介绍</text>
+      <text class="description">{{brocade.description}}</text>
+    </view>
+
+    <!-- 文化寓意 -->
+    <view class="section">
+      <text class="section-title">文化寓意</text>
+      <text class="description">{{brocade.culturalMeaning}}</text>
+    </view>
+  </view>
+
+  <!-- AI问答悬浮按钮 -->
+  <view class="ai-float-btn" bindtap="onAskAI">
+    <image src="/assets/icons/ai-avatar.png" class="ai-float-icon"/>
+    <text class="ai-float-text">AI问答</text>
+  </view>
+</view>

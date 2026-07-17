@@ -1,0 +1,69 @@
+<view class="container">
+  <!-- 顶部轮播图 -->
+  <view class="banner-section">
+    <swiper class="swiper" indicator-dots="true" autoplay="true" interval="4000" circular="true" indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#B8860B">
+      <swiper-item wx:for="{{swiperImages}}" wx:key="index" bindtap="onSwiperTap" data-index="{{index}}">
+        <image src="{{item}}" mode="aspectFill" class="swiper-image"/>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="nav-section">
+    <view class="nav-item" wx:for="{{navItems}}" wx:key="id" bindtap="onNavTap" data-id="{{item.id}}" data-url="{{item.url}}">
+      <view class="nav-icon-wrapper">
+        <image src="{{item.icon}}" class="nav-icon"/>
+      </view>
+      <text class="nav-text">{{item.text}}</text>
+    </view>
+  </view>
+
+  <!-- 云锦珍品 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title-wrapper">
+        <image src="/assets/icons/scroll.png" class="section-icon"/>
+        <text class="section-title">云锦珍品</text>
+      </view>
+      <text class="section-more" bindtap="goToBrocade">全部 ></text>
+    </view>
+    <view class="brocade-list">
+      <view class="brocade-card" wx:for="{{brocades}}" wx:key="id" bindtap="onBrocadeTap" data-id="{{item.id}}">
+        <image src="{{item.imageUrl}}" mode="aspectFill" class="brocade-image"/>
+        <view class="brocade-info">
+          <text class="brocade-category">{{item.category}}</text>
+          <text class="brocade-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 文化资讯 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title-wrapper">
+        <image src="/assets/icons/news.png" class="section-icon"/>
+        <text class="section-title">文化资讯</text>
+      </view>
+      <text class="section-more" bindtap="goToArticle">全部 ></text>
+    </view>
+    <view class="article-list">
+      <view class="article-card" wx:for="{{articles}}" wx:key="id" bindtap="onArticleTap" data-id="{{item.id}}">
+        <image src="{{item.coverImage}}" mode="aspectFill" class="article-image"/>
+        <view class="article-content">
+          <text class="article-title">{{item.title}}</text>
+          <text class="article-summary">{{item.summary}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- AI问答入口 -->
+  <view class="ai-section" bindtap="onAskAI">
+    <text class="ai-text">来"问吧"问吧！</text>
+    <image src="/assets/icons/ai-avatar.png" class="ai-avatar"/>
+  </view>
+
+  <!-- 底部留白 -->
+  <view class="bottom-padding"></view>
+</view>

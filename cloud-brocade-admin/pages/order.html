@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>订单管理 - 云锦文化后台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <i class="bi bi-gem"></i>
+            <span>云锦文化</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="../index.html">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>仪表盘</span>
+                </a>
+            </li>
+            <li class="menu-header">内容管理</li>
+            <li>
+                <a href="brocade.html">
+                    <i class="bi bi-images"></i>
+                    <span>云锦图鉴</span>
+                </a>
+            </li>
+            <li>
+                <a href="product.html">
+                    <i class="bi bi-shop"></i>
+                    <span>商品管理</span>
+                </a>
+            </li>
+            <li>
+                <a href="article.html">
+                    <i class="bi bi-file-text"></i>
+                    <span>文章管理</span>
+                </a>
+            </li>
+            <li>
+                <a href="banner.html">
+                    <i class="bi bi-collection"></i>
+                    <span>轮播图管理</span>
+                </a>
+            </li>
+            <li class="menu-header">订单管理</li>
+            <li class="active">
+                <a href="order.html">
+                    <i class="bi bi-receipt"></i>
+                    <span>订单列表</span>
+                </a>
+            </li>
+            <li class="menu-header">票务管理</li>
+            <li>
+                <a href="ticketType.html">
+                    <i class="bi bi-ticket-perforated"></i>
+                    <span>票种管理</span>
+                </a>
+            </li>
+            <li>
+                <a href="ticketSession.html">
+                    <i class="bi bi-clock"></i>
+                    <span>场次管理</span>
+                </a>
+            </li>
+            <li>
+                <a href="ticketOrder.html">
+                    <i class="bi bi-receipt"></i>
+                    <span>门票订单</span>
+                </a>
+            </li>
+            <li class="menu-header">系统管理</li>
+            <li>
+                <a href="user.html">
+                    <i class="bi bi-people"></i>
+                    <span>用户管理</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <header class="top-navbar">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-sm btn-outline-secondary me-3" id="sidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                <h5 class="mb-0">订单管理</h5>
+            </div>
+            <div class="d-flex align-items-center">
+                <button class="btn btn-outline-primary" onclick="loadData()">
+                    <i class="bi bi-arrow-clockwise me-2"></i>刷新
+                </button>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="container-fluid">
+                <!-- 统计卡片 -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-primary">
+                                <i class="bi bi-bag"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h6>全部订单</h6>
+                                <h3 id="totalCount">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-warning">
+                                <i class="bi bi-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h6>待支付</h6>
+                                <h3 id="pendingCount">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-success">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h6>已支付</h6>
+                                <h3 id="paidCount">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-secondary">
+                                <i class="bi bi-x-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h6>已取消</h6>
+                                <h3 id="cancelledCount">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 搜索和筛选 -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="search-box">
+                                    <i class="bi bi-search"></i>
+                                    <input type="text" class="form-control" id="searchInput" placeholder="搜索订单号...">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="statusFilter">
+                                    <option value="">全部状态</option>
+                                    <option value="pending">待支付</option>
+                                    <option value="paid">已支付</option>
+                                    <option value="shipped">已发货</option>
+                                    <option value="completed">已完成</option>
+                                    <option value="cancelled">已取消</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-outline-primary w-100" onclick="loadData()">
+                                    <i class="bi bi-search me-2"></i>搜索
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 数据表格 -->
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th width="150">订单号</th>
+                                <th>用户</th>
+                                <th>商品信息</th>
+                                <th width="100">金额</th>
+                                <th width="100">状态</th>
+                                <th width="160">创建时间</th>
+                                <th width="180">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataTable">
+                            <!-- 数据将在这里渲染 -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 分页 -->
+                <nav aria-label="Page navigation" class="mt-4">
+                    <ul class="pagination justify-content-center" id="pagination">
+                        <!-- 分页将在这里渲染 -->
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- 订单详情模态框 -->
+    <div class="modal fade" id="orderModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">订单详情</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <p class="mb-1"><strong>订单号：</strong><span id="detailOrderNo"></span></p>
+                            <p class="mb-1"><strong>用户：</strong><span id="detailUser"></span></p>
+                            <p class="mb-1"><strong>创建时间：</strong><span id="detailCreateTime"></span></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-1"><strong>订单金额：</strong><span id="detailAmount" class="text-danger fw-bold"></span></p>
+                            <p class="mb-1"><strong>订单状态：</strong><span id="detailStatus"></span></p>
+                            <p class="mb-1"><strong>收货人：</strong><span id="detailReceiver"></span></p>
+                        </div>
+                    </div>
+                    <hr>
+                    <h6>商品明细</h6>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>商品</th>
+                                <th width="80">单价</th>
+                                <th width="60">数量</th>
+                                <th width="100">小计</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderItemsTable">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 发货模态框 -->
+    <div class="modal fade" id="shipModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">订单发货</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>确定要将此订单标记为已发货吗？</p>
+                    <p class="text-muted mb-0">订单号：<span id="shipOrderNo"></span></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" id="confirmShip">确认发货</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 删除确认模态框 -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">确认删除</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>确定要删除这个订单吗？此操作不可恢复。</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-danger" id="confirmDelete">删除</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/order.js"></script>
+</body>
+</html>

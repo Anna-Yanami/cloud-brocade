@@ -1,0 +1,132 @@
+/* 页面容器 */
+.container {
+  background-color: #F5F0E6;
+  min-height: 100vh;
+}
+
+/* 顶部背景区域 */
+.header-section {
+  position: relative;
+  padding-bottom: 40rpx;
+}
+
+.header-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 300rpx;
+  background: linear-gradient(180deg, #E8DDD0 0%, #D4C4B0 100%);
+  border-radius: 0 0 60rpx 60rpx;
+}
+
+.user-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 60rpx;
+}
+
+.avatar {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  border: 6rpx solid #fff;
+  background-color: #E8DDD0;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20rpx;
+}
+
+.nickname {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #5C4A3A;
+  margin-bottom: 10rpx;
+}
+
+.username {
+  font-size: 26rpx;
+  color: #8B7355;
+}
+
+.login-tip {
+  font-size: 26rpx;
+  color: #8B7355;
+}
+
+.login-btn-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 30rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.wx-login-btn {
+  padding: 20rpx 60rpx;
+  background-color: #B8860B;
+  color: #fff;
+  font-size: 30rpx;
+  border-radius: 40rpx;
+  border: none;
+}
+
+/* 功能菜单 */
+.menu-section {
+  background-color: #FAF7F0;
+  margin: 0 30rpx 30rpx;
+  border-radius: 20rpx;
+  padding: 20rpx 0;
+  box-shadow: 0 4rpx 20rpx rgba(139, 115, 85, 0.08);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 40rpx;
+  border-bottom: 1rpx solid #E8E0D5;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  width: 44rpx;
+  height: 44rpx;
+  margin-right: 30rpx;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 30rpx;
+  color: #5C4A3A;
+}
+
+.menu-arrow {
+  font-size: 28rpx;
+  color: #C4B8A8;
+}
+
+/* 退出登录 */
+.logout-section {
+  margin: 0 30rpx 40rpx;
+}
+
+.logout-btn {
+  width: 100%;
+  height: 90rpx;
+  line-height: 90rpx;
+  background-color: #FAF7F0;
+  color: #8B7355;
+  font-size: 30rpx;
+  border-radius: 45rpx;
+  border: 1rpx solid #D4C4B0;
+}

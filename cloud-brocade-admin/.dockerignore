@@ -1,0 +1,28 @@
+# Docker构建忽略文件
+
+# 版本控制
+.git
+.gitignore
+
+# 文档
+README.md
+*.md
+
+# 脚本
+*.bat
+*.sh
+
+# Docker文件
+Dockerfile
+docker-compose*.yml
+.dockerignore
+
+# 编辑器配置
+.vscode
+.idea
+*.swp
+*.swo
+
+# 临时文件
+*.tmp
+*.log

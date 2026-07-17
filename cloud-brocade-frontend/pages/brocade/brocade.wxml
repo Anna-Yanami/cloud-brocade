@@ -1,0 +1,69 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-section">
+    <view class="search-bar">
+      <image src="/assets/icons/search.png" class="search-icon"/>
+      <input class="search-input"
+             placeholder="请输入关键词"
+             value="{{searchKeyword}}"
+             bindinput="onSearchInput"
+             bindconfirm="onSearch"/>
+      <image wx:if="{{searchKeyword}}"
+             src="/assets/icons/clear.png"
+             class="clear-icon"
+             bindtap="onClearSearch"/>
+    </view>
+  </view>
+
+  <!-- 分类筛选 -->
+  <scroll-view class="category-scroll" scroll-x="true" enhanced show-scrollbar="false">
+    <view class="category-list">
+      <view class="category-item {{currentCategory === '' ? 'active' : ''}}"
+            bindtap="onCategoryTap"
+            data-category="全部">
+        <text class="category-text">全部</text>
+      </view>
+      <view class="category-item {{currentCategory === item ? 'active' : ''}}"
+            wx:for="{{categories}}"
+            wx:key="index"
+            wx:if="{{item !== '全部'}}"
+            bindtap="onCategoryTap"
+            data-category="{{item}}">
+        <text class="category-text">{{item}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 必看馆藏 -->
+  <view class="section" wx:if="{{!currentCategory && !isSearching}}">
+    <view class="section-title">必看馆藏</view>
+    <scroll-view class="featured-scroll" scroll-x="true" enhanced show-scrollbar="false">
+      <view class="featured-list">
+        <view class="featured-item" wx:for="{{brocades.slice(0, 3)}}" wx:key="id" bindtap="onBrocadeTap" data-id="{{item.id}}">
+          <image src="{{item.imageUrl}}" mode="aspectFill" class="featured-image"/>
+          <text class="featured-name">{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 馆藏列表 -->
+  <view class="section">
+    <view class="section-title">
+      <text wx:if="{{isSearching}}">搜索结果</text>
+      <text wx:else>{{currentCategory || '全部馆藏'}}</text>
+    </view>
+    <view class="brocade-grid">
+      <view class="brocade-card" wx:for="{{brocades}}" wx:key="id" bindtap="onBrocadeTap" data-id="{{item.id}}">
+        <image src="{{item.imageUrl}}" mode="aspectFill" class="brocade-image"/>
+        <text class="brocade-name">{{item.name}}</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:if="{{brocades.length === 0}}">
+      <image src="/assets/icons/empty.png" class="empty-icon"/>
+      <text class="empty-text">暂无相关藏品</text>
+    </view>
+  </view>
+</view>

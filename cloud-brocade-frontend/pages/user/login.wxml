@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="logo-section">
+    <image src="/assets/icons/logo.png" class="logo"/>
+    <text class="app-name">云锦文化</text>
+  </view>
+
+  <view class="form-section">
+    <view class="input-group">
+      <image src="/assets/icons/user.png" class="input-icon"/>
+      <input class="input-field" placeholder="请输入用户名" bindinput="onUsernameInput"/>
+    </view>
+    <view class="input-group">
+      <image src="/assets/icons/password.png" class="input-icon"/>
+      <input class="input-field" type="password" placeholder="请输入密码" bindinput="onPasswordInput"/>
+    </view>
+  </view>
+
+  <button class="login-btn" bindtap="onLogin">登录</button>
+
+  <view class="register-link">
+    <text>还没有账号？</text>
+    <text class="link" bindtap="onRegister">立即注册</text>
+  </view>
+</view>

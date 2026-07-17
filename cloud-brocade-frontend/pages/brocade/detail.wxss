@@ -1,0 +1,109 @@
+.container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 150rpx;
+}
+
+.image-section {
+  width: 100%;
+  height: 500rpx;
+  background-color: #fff;
+}
+
+.detail-image {
+  width: 100%;
+  height: 100%;
+}
+
+.info-section {
+  padding: 30rpx;
+  background-color: #fff;
+  margin-top: -20rpx;
+  border-radius: 30rpx 30rpx 0 0;
+}
+
+.name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.brocade-name {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.brocade-category {
+  padding: 10rpx 20rpx;
+  font-size: 26rpx;
+  color: #fff;
+  background-color: #8B0000;
+  border-radius: 20rpx;
+}
+
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 30rpx;
+}
+
+.tag {
+  padding: 8rpx 20rpx;
+  margin-right: 15rpx;
+  margin-bottom: 15rpx;
+  font-size: 24rpx;
+  color: #8B0000;
+  background-color: #fff5f5;
+  border-radius: 20rpx;
+  border: 1rpx solid #8B0000;
+}
+
+.section {
+  margin-top: 30rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15rpx;
+  padding-left: 15rpx;
+  border-left: 6rpx solid #8B0000;
+}
+
+.description {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.8;
+}
+
+/* AI悬浮按钮 */
+.ai-float-btn {
+  position: fixed;
+  right: 30rpx;
+  bottom: 100rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+  background: linear-gradient(135deg, #8B0000 0%, #6b0000 100%);
+  border-radius: 50%;
+  box-shadow: 0 8rpx 30rpx rgba(139, 0, 0, 0.3);
+  z-index: 100;
+}
+
+.ai-float-icon {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+}
+
+.ai-float-text {
+  font-size: 20rpx;
+  color: #fff;
+  margin-top: 5rpx;
+}

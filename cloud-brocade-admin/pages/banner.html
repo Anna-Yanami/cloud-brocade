@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>轮播图管理 - 云锦文化后台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <style>
+        .banner-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        .sortable-ghost {
+            opacity: 0.5;
+            background: #f0f0f0;
+        }
+        .banner-order {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 30px;
+            height: 30px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <i class="bi bi-gem"></i>
+            <span>云锦文化</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="../index.html"><i class="bi bi-speedometer2"></i><span>仪表盘</span></a></li>
+            <li class="menu-header">内容管理</li>
+            <li><a href="brocade.html"><i class="bi bi-images"></i><span>云锦图鉴</span></a></li>
+            <li><a href="product.html"><i class="bi bi-shop"></i><span>商品管理</span></a></li>
+            <li><a href="article.html"><i class="bi bi-file-text"></i><span>文章管理</span></a></li>
+            <li class="active"><a href="banner.html"><i class="bi bi-collection"></i><span>轮播图管理</span></a></li>
+            <li class="menu-header">票务管理</li>
+            <li><a href="ticketType.html"><i class="bi bi-ticket-perforated"></i><span>票种管理</span></a></li>
+            <li><a href="ticketSession.html"><i class="bi bi-clock"></i><span>场次管理</span></a></li>
+            <li><a href="ticketOrder.html"><i class="bi bi-receipt"></i><span>门票订单</span></a></li>
+            <li class="menu-header">系统管理</li>
+            <li><a href="user.html"><i class="bi bi-people"></i><span>用户管理</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="main-content">
+        <header class="top-navbar">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-sm btn-outline-secondary me-3" id="sidebarToggle"><i class="bi bi-list"></i></button>
+                <h5 class="mb-0">轮播图管理</h5>
+            </div>
+            <div class="d-flex align-items-center">
+                <button class="btn btn-primary" onclick="showAddModal()">
+                    <i class="bi bi-plus-lg me-2"></i>添加轮播图
+                </button>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="container-fluid">
+                <div class="alert alert-info d-flex align-items-center mb-4">
+                    <i class="bi bi-info-circle-fill me-2"></i>
+                    <div>
+                        <strong>提示：</strong>拖动卡片可调整轮播图顺序。建议上传尺寸为 750×400 像素的图片，大小不超过 2MB。
+                    </div>
+                </div>
+
+                <div id="bannerList" class="banner-grid">
+                    <!-- 轮播图列表将在这里渲染 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加/编辑模态框 -->
+    <div class="modal fade" id="bannerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">添加轮播图</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="bannerForm">
+                        <input type="hidden" id="bannerId">
+                        <div class="mb-3">
+                            <label class="form-label">轮播图 <span class="text-danger">*</span></label>
+                            <div class="upload-area" onclick="document.getElementById('bannerFile').click()">
+                                <img id="bannerPreview" src="" class="img-fluid mb-2" style="max-height: 200px; display: none;">
+                                <div id="uploadPlaceholder">
+                                    <i class="bi bi-cloud-upload"></i>
+                                    <p class="mb-0">点击上传轮播图</p>
+                                    <small class="text-muted">推荐尺寸: 750×400 像素</small>
+                                </div>
+                            </div>
+                            <input type="file" class="d-none" id="bannerFile" accept="image/*" onchange="previewBanner(this)">
+                            <input type="hidden" id="imageUrl">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">标题</label>
+                            <input type="text" class="form-control" id="title" placeholder="轮播图标题（可选）">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">链接</label>
+                            <input type="text" class="form-control" id="link" placeholder="点击跳转链接（可选）">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">排序</label>
+                            <input type="number" class="form-control" id="sortOrder" min="0" value="0">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">状态</label>
+                            <select class="form-select" id="status">
+                                <option value="1">显示</option>
+                                <option value="0">隐藏</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="saveBanner()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/config.js?v=3"></script>
+    <script src="../js/api.js?v=3"></script>
+    <script>
+        let bannerModal;
+        let banners = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!checkAuth()) return;
+            bannerModal = new bootstrap.Modal(document.getElementById('bannerModal'));
+            loadBanners();
+        });
+
+        // 从API加载轮播图列表
+        async function loadBanners() {
+            try {
+                const res = await bannerApi.getList();
+                banners = res.data || [];
+                renderBanners();
+            } catch (error) {
+                console.error('加载轮播图失败:', error);
+                alert('加载轮播图失败: ' + error.message);
+            }
+        }
+
+        function renderBanners() {
+            const container = document.getElementById('bannerList');
+
+            if (banners.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <div class="empty-state">
+                            <i class="bi bi-images"></i>
+                            <p>暂无轮播图</p>
+                            <button class="btn btn-primary" onclick="showAddModal()">添加第一张</button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            // 按排序值排序
+            banners.sort((a, b) => a.sortOrder - b.sortOrder);
+
+            container.innerHTML = banners.map((banner, index) => `
+                <div class="banner-item" data-id="${banner.id}">
+                    <div class="banner-order">${index + 1}</div>
+                    <img src="${banner.imageUrl}" alt="${banner.title || ''}">
+                    <div class="banner-info">
+                        <h6 class="mb-1">${banner.title || '未命名'}</h6>
+                        <small class="opacity-75">${banner.link ? '有链接' : '无链接'} | ${banner.status ? '显示中' : '已隐藏'}</small>
+                    </div>
+                    <div class="banner-actions">
+                        <button class="btn btn-sm btn-light" onclick="editBanner(${banner.id})" title="编辑">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn btn-sm btn-light" onclick="toggleStatus(${banner.id})" title="${banner.status ? '隐藏' : '显示'}">
+                            <i class="bi ${banner.status ? 'bi-eye' : 'bi-eye-slash'}"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteBanner(${banner.id})" title="删除">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showAddModal() {
+            document.getElementById('bannerForm').reset();
+            document.getElementById('bannerId').value = '';
+            document.getElementById('modalTitle').textContent = '添加轮播图';
+            document.getElementById('bannerPreview').style.display = 'none';
+            document.getElementById('uploadPlaceholder').style.display = 'block';
+            document.getElementById('imageUrl').value = '';
+            bannerModal.show();
+        }
+
+        function editBanner(id) {
+            const banner = banners.find(b => b.id === id);
+            if (!banner) return;
+
+            document.getElementById('bannerId').value = banner.id;
+            document.getElementById('title').value = banner.title || '';
+            document.getElementById('link').value = banner.link || '';
+            document.getElementById('sortOrder').value = banner.sortOrder || 0;
+            document.getElementById('status').value = banner.status;
+            document.getElementById('imageUrl').value = banner.imageUrl;
+
+            if (banner.imageUrl) {
+                document.getElementById('bannerPreview').src = banner.imageUrl;
+                document.getElementById('bannerPreview').style.display = 'block';
+                document.getElementById('uploadPlaceholder').style.display = 'none';
+            }
+
+            document.getElementById('modalTitle').textContent = '编辑轮播图';
+            bannerModal.show();
+        }
+
+        function previewBanner(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+
+                if (!file.type.startsWith('image/')) {
+                    alert('请选择图片文件');
+                    return;
+                }
+
+                if (file.size > 2 * 1024 * 1024) {
+                    alert('图片大小不能超过2MB');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('bannerPreview').src = e.target.result;
+                    document.getElementById('bannerPreview').style.display = 'block';
+                    document.getElementById('uploadPlaceholder').style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+
+                uploadBannerImage(file);
+            }
+        }
+
+        async function uploadBannerImage(file) {
+            try {
+                const result = await fileApi.upload(file, 'banner');
+                document.getElementById('imageUrl').value = result.data;
+                alert('图片上传成功');
+            } catch (error) {
+                alert('图片上传失败: ' + error.message);
+            }
+        }
+
+        async function saveBanner() {
+            const id = document.getElementById('bannerId').value;
+            const imageUrl = document.getElementById('imageUrl').value;
+
+            if (!imageUrl) {
+                alert('请上传轮播图图片');
+                return;
+            }
+
+            const bannerData = {
+                imageUrl: imageUrl,
+                title: document.getElementById('title').value,
+                link: document.getElementById('link').value,
+                sortOrder: parseInt(document.getElementById('sortOrder').value) || 0,
+                status: parseInt(document.getElementById('status').value)
+            };
+
+            try {
+                if (id) {
+                    // 更新
+                    bannerData.id = parseInt(id);
+                    await bannerApi.update(bannerData);
+                } else {
+                    // 新增
+                    await bannerApi.add(bannerData);
+                }
+
+                bannerModal.hide();
+                loadBanners();
+                alert('保存成功');
+            } catch (error) {
+                alert('保存失败: ' + error.message);
+            }
+        }
+
+        async function toggleStatus(id) {
+            const banner = banners.find(b => b.id === id);
+            if (banner) {
+                banner.status = banner.status ? 0 : 1;
+                try {
+                    await bannerApi.update(banner);
+                    loadBanners();
+                } catch (error) {
+                    alert('操作失败: ' + error.message);
+                }
+            }
+        }
+
+        async function deleteBanner(id) {
+            if (confirm('确定要删除这张轮播图吗？')) {
+                try {
+                    await bannerApi.delete(id);
+                    loadBanners();
+                } catch (error) {
+                    alert('删除失败: ' + error.message);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

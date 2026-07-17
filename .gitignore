@@ -1,0 +1,28 @@
+# ===== Build artifacts =====
+cloud-brocade-backend/target/
+cloud-brocade-backend/uploads/
+
+# ===== nginx binary distribution (not source code) =====
+cloud-brocade-admin/nginx-1.28.3/
+cloud-brocade-admin/nginx-1.28.3.zip
+
+# ===== IDE / editor =====
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# ===== Logs =====
+*.log
+cloud-brocade-frontend/log.txt
+
+# ===== Maven =====
+target/
+
+# ===== Node =====
+node_modules/
+
+# ===== Misc =====
+*.class
+*.jar
+*.war

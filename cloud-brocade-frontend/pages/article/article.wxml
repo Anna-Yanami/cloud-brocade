@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="category-bar">
+    <view class="category-list">
+      <view class="category-item {{currentCategory === '' ? 'active' : ''}}"
+            bindtap="onCategoryTap" data-category="全部">全部</view>
+      <view class="category-item {{currentCategory === item ? 'active' : ''}}"
+            wx:for="{{categories}}" wx:key="index" wx:if="{{item !== '全部'}}"
+            bindtap="onCategoryTap" data-category="{{item}}">{{item}}</view>
+    </view>
+  </view>
+  <view class="article-list">
+    <view class="article-item" wx:for="{{articles}}" wx:key="id" bindtap="onArticleTap" data-id="{{item.id}}">
+      <image src="{{item.coverImage}}" mode="aspectFill" class="article-image"/>
+      <view class="article-content">
+        <text class="article-title">{{item.title}}</text>
+        <text class="article-summary">{{item.summary}}</text>
+        <view class="article-meta">
+          <text class="article-category">{{item.category}}</text>
+          <text class="article-views">浏览 {{item.viewCount}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

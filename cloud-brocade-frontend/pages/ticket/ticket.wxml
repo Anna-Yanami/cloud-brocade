@@ -1,0 +1,136 @@
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="title">南京云锦博物馆</text>
+    <text class="subtitle">门票预约</text>
+  </view>
+
+  <!-- 日历选择 -->
+  <view class="calendar-section">
+    <view class="calendar-header">
+      <view class="arrow" bindtap="prevMonth">‹</view>
+      <text class="month-title">{{monthTitle}}</text>
+      <view class="arrow" bindtap="nextMonth">›</view>
+    </view>
+    <view class="week-header">
+      <text class="week-day">日</text>
+      <text class="week-day">一</text>
+      <text class="week-day">二</text>
+      <text class="week-day">三</text>
+      <text class="week-day">四</text>
+      <text class="week-day">五</text>
+      <text class="week-day">六</text>
+    </view>
+    <view class="days-grid">
+      <view class="day-item {{item.empty ? 'empty' : ''}} {{item.isPast ? 'past' : ''}} {{item.isSelected ? 'selected' : ''}} {{item.isToday ? 'today' : ''}}"
+            wx:for="{{days}}" wx:key="index"
+            bindtap="onSelectDate" data-index="{{index}}">
+        <text wx:if="{{!item.empty}}">{{item.day}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 场次选择 -->
+  <view class="session-section" wx:if="{{selectedDate}}">
+    <view class="section-title">选择场次</view>
+    <view class="session-list">
+      <view class="session-item {{selectedSession.id === item.id ? 'selected' : ''}}"
+            wx:for="{{sessions}}" wx:key="id"
+            bindtap="onSelectSession" data-id="{{item.id}}" data-index="{{index}}">
+        <view class="session-info">
+          <text class="session-name">{{item.name}}</text>
+          <text class="session-time">{{item.startTime}} - {{item.endTime}}</text>
+        </view>
+        <view class="session-quota">
+          <text>剩余: {{item.remainQuota || item.quota}}张</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 票种选择 -->
+  <view class="ticket-section" wx:if="{{selectedSession}}">
+    <view class="section-title">选择票种</view>
+    <view class="ticket-list">
+      <view class="ticket-item {{selectedTicketType.id === item.id ? 'selected' : ''}}"
+            wx:for="{{ticketTypes}}" wx:key="id"
+            bindtap="onSelectTicketType" data-id="{{item.id}}">
+        <view class="ticket-info">
+          <text class="ticket-name">{{item.name}}</text>
+          <text class="ticket-desc">{{item.description}}</text>
+        </view>
+        <view class="ticket-right">
+          <view class="ticket-price">
+            <text wx:if="{{item.price > 0}}" class="price">¥{{item.price}}</text>
+            <text wx:else class="free">免费</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="stock-tip">
+      <text>所有票种共享场次库存</text>
+    </view>
+  </view>
+
+  <!-- 数量选择 -->
+  <view class="quantity-section" wx:if="{{selectedTicketType}}">
+    <view class="section-title">购买数量</view>
+    <view class="quantity-selector">
+      <view class="qty-btn minus {{quantity <= 1 ? 'disabled' : ''}}" bindtap="onQuantityChange" data-action="minus">-</view>
+      <text class="qty-num">{{quantity}}</text>
+      <view class="qty-btn plus" bindtap="onQuantityChange" data-action="plus">+</view>
+    </view>
+  </view>
+
+  <!-- 底部结算 -->
+  <view class="bottom-bar" wx:if="{{selectedTicketType}}">
+    <view class="price-info">
+      <text class="label">合计:</text>
+      <text class="total-price">¥{{totalPrice}}</text>
+    </view>
+    <view class="submit-btn" bindtap="onSubmit">立即预约</view>
+  </view>
+
+  <!-- 参观须知 -->
+  <view class="info-section">
+    <view class="info-title">
+      <text class="title-icon">📋</text>
+      <text class="title-text">参观须知</text>
+    </view>
+    <view class="info-content">
+      <view class="info-block">
+        <view class="block-title">
+          <text class="block-icon">🕐</text>
+          <text class="block-text">开放时间</text>
+        </view>
+        <view class="block-content">
+          <text>周一至周日 9:30-17:00</text>
+          <text class="highlight">国家法定节假日正常开放</text>
+        </view>
+      </view>
+      <view class="info-block">
+        <view class="block-title">
+          <text class="block-icon">🎫</text>
+          <text class="block-text">购票说明</text>
+        </view>
+        <view class="block-content">
+          <text>• 成人票：20元/人</text>
+          <text>• 学生票：10元/人（需出示学生证）</text>
+          <text>• 优惠票：免费（老人、军人、残疾人等）</text>
+        </view>
+      </view>
+      <view class="info-block tips">
+        <view class="block-title">
+          <text class="block-icon">💡</text>
+          <text class="block-text">温馨提示</text>
+        </view>
+        <view class="block-content">
+          <text>• 请携带有效身份证件入馆</text>
+          <text>• 请爱护馆内设施，文明参观</text>
+          <text>• 禁止携带宠物入馆</text>
+          <text>• 如有疑问请咨询现场工作人员</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

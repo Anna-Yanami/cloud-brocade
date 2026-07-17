@@ -1,0 +1,87 @@
+<view class="container">
+  <!-- 顶部标题栏 -->
+  <view class="header">
+    <view class="header-title">
+      <image src="/assets/icons/ai-avatar.png" class="header-avatar"/>
+      <text class="header-text">云锦文化助手</text>
+    </view>
+    <view class="header-action" bindtap="onClearChat">
+      <text class="clear-text">清空</text>
+    </view>
+  </view>
+
+  <!-- 上下文提示 -->
+  <view class="context-bar" wx:if="{{contextTitle}}">
+    <text class="context-label">当前话题：</text>
+    <text class="context-value">{{contextTitle}}</text>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view class="message-list" scroll-y scroll-top="{{scrollTop}}" scroll-with-animation>
+    <view class="message-wrapper" wx:for="{{messages}}" wx:key="index">
+      <!-- AI消息 -->
+      <view class="message ai" wx:if="{{item.role === 'assistant'}}">
+        <view class="avatar">
+          <image src="/assets/icons/ai-avatar.png" class="avatar-img"/>
+        </view>
+        <view class="message-content">
+          <text class="message-text">{{item.content}}</text>
+        </view>
+      </view>
+
+      <!-- 用户消息 -->
+      <view class="message user" wx:if="{{item.role === 'user'}}">
+        <view class="message-content">
+          <text class="message-text">{{item.content}}</text>
+        </view>
+        <view class="avatar">
+          <image src="/assets/icons/default-avatar.png" class="avatar-img"/>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading-wrapper" wx:if="{{loading}}">
+      <view class="message ai">
+        <view class="avatar">
+          <image src="/assets/icons/ai-avatar.png" class="avatar-img"/>
+        </view>
+        <view class="message-content loading">
+          <view class="loading-dots">
+            <view class="dot"></view>
+            <view class="dot"></view>
+            <view class="dot"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 快捷问题 -->
+  <view class="quick-questions" wx:if="{{messages.length <= 1}}">
+    <view class="quick-title">您可以这样问我：</view>
+    <view class="quick-list">
+      <view class="quick-item" bindtap="onQuickQuestion" data-question="云锦的历史有多久？">云锦的历史有多久？</view>
+      <view class="quick-item" bindtap="onQuickQuestion" data-question="云锦有哪些主要工艺？">云锦有哪些主要工艺？</view>
+      <view class="quick-item" bindtap="onQuickQuestion" data-question="云锦为什么被称为'寸锦寸金'？">云锦为什么被称为'寸锦寸金'？</view>
+    </view>
+  </view>
+
+  <!-- 底部输入框 -->
+  <view class="input-bar">
+    <view class="input-wrapper">
+      <input
+        class="input-field"
+        type="text"
+        placeholder="问我关于云锦的任何问题..."
+        value="{{inputText}}"
+        bindinput="onInputChange"
+        confirm-type="send"
+        bindconfirm="onConfirm"
+      />
+    </view>
+    <view class="send-btn {{inputText.length > 0 ? 'active' : ''}}" bindtap="onSend">
+      <text class="send-text">发送</text>
+    </view>
+  </view>
+</view>

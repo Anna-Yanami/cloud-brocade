@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  # Nginx前端服务
+  admin-web:
+    build: .
+    container_name: yunjin-admin-web
+    ports:
+      - "8081:80"
+    volumes:
+      # 挂载Nginx配置（方便修改）
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      # 可选：挂载静态文件（开发时）
+      # - ./:/usr/share/nginx/html:ro
+    environment:
+      - NGINX_HOST=admin.yunjinwenhua.com
+      - NGINX_PORT=80
+    networks:
+      - yunjin-network
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+  # 后端服务（如果要在同一Docker网络中运行）
+  backend:
+    image: openjdk:8-jre-alpine
+    container_name: yunjin-backend
+    ports:
+      - "8080:8080"
+    volumes:
+      # 挂载后端jar包
+      - ../cloud-brocade-backend/target/cloud-brocade-backend-1.0.0.jar:/app/app.jar:ro
+      # 挂载上传目录
+      - ./uploads:/app/uploads
+    working_dir: /app
+    command: java -jar app.jar
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - ALIBABA_CLOUD_ACCESS_KEY_ID=${ALIBABA_CLOUD_ACCESS_KEY_ID}
+      - ALIBABA_CLOUD_ACCESS_KEY_SECRET=${ALIBABA_CLOUD_ACCESS_KEY_SECRET}
+    networks:
+      - yunjin-network
+    restart: unless-stopped
+
+  # 可选：MySQL数据库
+  mysql:
+    image: mysql:8.0
+    container_name: yunjin-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=123456
+      - MYSQL_DATABASE=cloud_brocade
+      - TZ=Asia/Shanghai
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ../cloud-brocade-backend/sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - yunjin-network
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+networks:
+  yunjin-network:
+    driver: bridge
+
+volumes:
+  mysql_data:

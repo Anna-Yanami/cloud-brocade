@@ -1,0 +1,34 @@
+<view class="container">
+  <!-- 顶部背景区域 -->
+  <view class="header-section">
+    <view class="header-bg"></view>
+    <view class="user-card">
+      <image class="avatar" src="{{userInfo.avatar || '/assets/icons/default-avatar.png'}}"/>
+      <view class="user-info" wx:if="{{isLoggedIn}}">
+        <text class="nickname">{{userInfo.nickname || userInfo.username}}</text>
+        <text class="username">{{userInfo.username}}</text>
+      </view>
+      <view class="user-info" wx:else>
+        <text class="nickname">未登录</text>
+        <text class="login-tip">登录体验更多功能</text>
+      </view>
+    </view>
+    <view class="login-btn-wrapper" wx:if="{{!isLoggedIn}}">
+      <button class="wx-login-btn" bindtap="onLogin">微信授权登录</button>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-item" wx:for="{{menuItems}}" wx:key="id" bindtap="onMenuTap" data-id="{{item.id}}">
+      <image src="{{item.icon}}" class="menu-icon"/>
+      <text class="menu-text">{{item.text}}</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section" wx:if="{{isLoggedIn}}">
+    <button class="logout-btn" bindtap="onLogout">退出登录</button>
+  </view>
+</view>

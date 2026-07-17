@@ -1,0 +1,65 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/brocade/brocade",
+    "pages/brocade/detail",
+    "pages/product/product",
+    "pages/product/detail",
+    "pages/article/article",
+    "pages/article/detail",
+    "pages/user/user",
+    "pages/user/login",
+    "pages/user/register",
+    "pages/user/profile",
+    "pages/user/profileEdit",
+    "pages/cart/cart",
+    "pages/order/order",
+    "pages/ai/ai",
+    "pages/ticket/ticket",
+    "pages/ticket/fillInfo",
+    "pages/ticket/myTicket",
+    "pages/intro/intro"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F5F0E6",
+    "navigationBarTitleText": "云锦文化",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F0E6"
+  },
+  "tabBar": {
+    "color": "#8B7355",
+    "selectedColor": "#B8860B",
+    "backgroundColor": "#FAF7F0",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/brocade/brocade",
+        "text": "图鉴",
+        "iconPath": "assets/icons/book.png",
+        "selectedIconPath": "assets/icons/book-active.png"
+      },
+      {
+        "pagePath": "pages/product/product",
+        "text": "商城",
+        "iconPath": "assets/icons/shop.png",
+        "selectedIconPath": "assets/icons/shop-active.png"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "text": "我的",
+        "iconPath": "assets/icons/user.png",
+        "selectedIconPath": "assets/icons/user-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

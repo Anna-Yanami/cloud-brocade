@@ -1,0 +1,24 @@
+version: '3.8'
+
+# 简化的Docker Compose配置（仅前端Nginx）
+# 适用于后端单独部署的情况
+
+services:
+  admin-web:
+    build: .
+    container_name: yunjin-admin-web
+    ports:
+      - "8081:80"
+    volumes:
+      # 挂载Nginx配置（方便修改）
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    environment:
+      - NGINX_HOST=localhost
+      - NGINX_PORT=80
+    networks:
+      - yunjin-network
+    restart: unless-stopped
+
+networks:
+  yunjin-network:
+    driver: bridge

@@ -1,0 +1,43 @@
+<view class="container" wx:if="{{product}}">
+  <image src="{{product.imageUrl}}" mode="aspectFill" class="product-image"/>
+
+  <view class="info-section">
+    <view class="price-row">
+      <text class="product-price">¥{{product.price}}</text>
+      <text class="product-stock">库存 {{product.stock}}件</text>
+    </view>
+    <text class="product-name">{{product.name}}</text>
+    <text class="product-category">分类: {{product.category}}</text>
+    <view class="desc-section">
+      <text class="desc-title">商品描述</text>
+      <text class="product-desc">{{product.description || '暂无描述'}}</text>
+    </view>
+
+    <view class="specs-section" wx:if="{{product.specs}}">
+      <text class="specs-label">规格:</text>
+      <text class="specs-value">{{product.specs}}</text>
+    </view>
+  </view>
+
+  <!-- 数量选择 -->
+  <view class="quantity-section">
+    <text class="quantity-title">购买数量</text>
+    <view class="quantity-control">
+      <view class="quantity-btn {{quantity <= 1 ? 'disabled' : ''}}" bindtap="onMinus">-</view>
+      <text class="quantity-value">{{quantity}}</text>
+      <view class="quantity-btn {{quantity >= product.stock ? 'disabled' : ''}}" bindtap="onPlus">+</view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="cart-icon-btn" bindtap="goToCart">
+      <image src="/assets/icons/cart.png" class="cart-icon"/>
+      <view class="cart-badge" wx:if="{{cartCount > 0}}">{{cartCount}}</view>
+    </view>
+    <view class="action-btns">
+      <view class="cart-btn" bindtap="onAddToCart">加入购物车</view>
+      <view class="buy-btn" bindtap="onBuyNow">立即购买</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,134 @@
+<view class="container">
+  <!-- 顶部图片 -->
+  <view class="header-image">
+    <image src="/assets/images/banner1.png" mode="aspectFill"/>
+    <view class="header-overlay">
+      <text class="header-title">南京云锦</text>
+      <text class="header-subtitle">中国非物质文化遗产</text>
+    </view>
+  </view>
+
+  <!-- 简介 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title-icon">◆</text>
+      <text>简介</text>
+    </view>
+    <view class="section-content">
+      <view class="intro-image">
+        <image src="/assets/images/yunjin1.jpg" mode="widthFix"/>
+      </view>
+      <text class="content-text">南京云锦是中国传统的丝织工艺品，有"寸锦寸金"之称，至今已有近七百年的历史。云锦因其色泽光丽灿烂，状如天上云霞而得名。其用料考究，织工精细，图案色彩典雅富丽，宛如天上彩云般瑰丽，故称"云锦"。</text>
+      <text class="content-text">云锦与蜀锦、宋锦、壮锦并称中国"四大名锦"。2006年，南京云锦木机妆花手工织造技艺经国务院批准列入第一批国家级非物质文化遗产名录。2009年，南京云锦织造技艺被联合国教科文组织列入人类非物质文化遗产代表作名录。</text>
+      <view class="intro-image">
+        <image src="/assets/images/yunjin2.jpg" mode="widthFix"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史沿革 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title-icon">◆</text>
+      <text>历史沿革</text>
+    </view>
+    <view class="section-content">
+      <text class="content-text">云锦起源于东晋时期，在元、明、清三朝均为皇家御用贡品。元代开始，云锦成为皇家御用品，朝廷在南京设立东西织染局，专门管理织造御用云锦。</text>
+      <text class="content-text">明代是云锦发展的鼎盛时期，这一时期的云锦品种繁多，图案精美，色彩艳丽，达到了前所未有的艺术水平。清代继承明代传统，云锦生产规模进一步扩大，技艺更加精湛。</text>
+      <text class="content-text">新中国成立后，政府高度重视云锦的保护和发展，成立了南京云锦研究所，培养了一大批云锦技艺传承人，使这一古老的传统技艺得以延续和发展。</text>
+    </view>
+  </view>
+
+  <!-- 工艺特点 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title-icon">◆</text>
+      <text>工艺特点</text>
+    </view>
+    <view class="section-content">
+      <view class="feature-item">
+        <text class="feature-title">1. 妆花工艺</text>
+        <text class="feature-desc">妆花是云锦中最为华丽、最具代表性的品种。其特点是挖花盘织，即在同一纬向上用多种颜色的纬线织出图案，色彩丰富，层次分明。</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-title">2. 通经断纬</text>
+        <text class="feature-desc">云锦采用"通经断纬"的特殊技法，即经线贯穿全幅，纬线则根据图案需要断续织入，使得图案更加精细、立体。</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-title">3. 金银线织造</text>
+        <text class="feature-desc">云锦大量使用金银线，金碧辉煌，光彩夺目。金银线由真金真银捻成，体现了皇家的尊贵与气派。</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-title">4. 传统木机织造</text>
+        <text class="feature-desc">云锦沿用传统的大花楼木织机织造，需要拽花工和织手两人配合操作，一天仅能织造5-6厘米，故有"寸锦寸金"之说。</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 主要品种 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title-icon">◆</text>
+      <text>主要品种</text>
+    </view>
+    <view class="variety-grid">
+      <view class="variety-item">
+        <image src="/assets/images/brocade/zhuanghua.jpg" mode="aspectFill" class="variety-image"/>
+        <view class="variety-name">妆花</view>
+        <text class="variety-desc">云锦中最具代表性的品种，色彩丰富，图案精美</text>
+      </view>
+      <view class="variety-item">
+        <image src="/assets/images/brocade/longpao.jpg" mode="aspectFill" class="variety-image"/>
+        <view class="variety-name">龙袍</view>
+        <text class="variety-desc">皇家御用服饰，金光灿烂，富丽堂皇</text>
+      </view>
+      <view class="variety-item">
+        <image src="/assets/images/brocade/kuduan.jpg" mode="aspectFill" class="variety-image"/>
+        <view class="variety-name">库缎</view>
+        <text class="variety-desc">质地厚实，花纹规整，适合作衣料</text>
+      </view>
+      <view class="variety-item">
+        <image src="/assets/images/brocade/zhijin.jpg" mode="aspectFill" class="variety-image"/>
+        <view class="variety-name">织金</view>
+        <text class="variety-desc">以金线为主织造，典雅高贵</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 文化价值 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title-icon">◆</text>
+      <text>文化价值</text>
+    </view>
+    <view class="section-content">
+      <text class="content-text">南京云锦承载着中华民族悠久的历史文化，是古代织锦技艺的集大成者。其图案设计蕴含着丰富的文化内涵，常见的龙凤、祥云、牡丹、仙鹤等纹样，寓意吉祥如意、富贵平安。</text>
+      <text class="content-text">云锦不仅是皇家御用品，也是中外文化交流的重要媒介。历史上，云锦沿丝绸之路远销海外，成为中华文明的重要象征，被誉为"东方瑰宝"、"中华一绝"。</text>
+    </view>
+  </view>
+
+  <!-- 荣誉奖项 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title-icon">◆</text>
+      <text>荣誉奖项</text>
+    </view>
+    <view class="honor-list">
+      <view class="honor-item">
+        <text class="honor-year">2006年</text>
+        <text class="honor-title">列入第一批国家级非物质文化遗产名录</text>
+      </view>
+      <view class="honor-item">
+        <text class="honor-year">2009年</text>
+        <text class="honor-title">入选联合国教科文组织人类非物质文化遗产代表作名录</text>
+      </view>
+      <view class="honor-item">
+        <text class="honor-year">2018年</text>
+        <text class="honor-title">入选第一批国家传统工艺振兴目录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部留白 -->
+  <view class="bottom-space"></view>
+</view>

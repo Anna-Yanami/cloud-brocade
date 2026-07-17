@@ -1,0 +1,11 @@
+<view class="container" wx:if="{{article}}">
+  <image src="{{article.coverImage}}" mode="aspectFill" class="cover-image"/>
+  <view class="content-section">
+    <text class="article-title">{{article.title}}</text>
+    <view class="article-meta">
+      <text class="category">{{article.category}}</text>
+      <text class="views">浏览 {{article.viewCount}}</text>
+    </view>
+    <view class="article-body">{{article.content}}</view>
+  </view>
+</view>

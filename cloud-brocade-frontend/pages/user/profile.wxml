@@ -1,0 +1,54 @@
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="title">个人信息管理</text>
+    <view class="add-btn" bindtap="onAddProfile">
+      <text>+ 新增</text>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 列表 -->
+  <view class="profile-list" wx:if="{{!loading && profileList.length > 0}}">
+    <view class="profile-card" wx:for="{{profileList}}" wx:key="id">
+      <view class="card-header">
+        <view class="name-row">
+          <text class="default-tag" wx:if="{{item.isDefault === 1}}">默认</text>
+          <text class="name">{{item.name}}</text>
+        </view>
+        <text class="phone">{{item.phone}}</text>
+      </view>
+      <view class="card-body">
+        <view class="info-row" wx:if="{{item.idCard}}">
+          <text class="label">身份证：</text>
+          <text class="value">{{item.idCard}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.address}}">
+          <text class="label">地址：</text>
+          <text class="value">{{item.address}}</text>
+        </view>
+      </view>
+      <view class="card-footer">
+        <view class="btn edit" bindtap="onEditProfile" data-id="{{item.id}}">编辑</view>
+        <view class="btn default-btn" wx:if="{{item.isDefault !== 1}}" bindtap="onSetDefault" data-id="{{item.id}}">设为默认</view>
+        <view class="btn delete" bindtap="onDeleteProfile" data-id="{{item.id}}">删除</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{!loading && profileList.length === 0}}">
+    <image src="/assets/icons/empty.png" class="empty-icon"/>
+    <text class="empty-text">暂无个人信息</text>
+    <view class="empty-btn" bindtap="onAddProfile">立即添加</view>
+  </view>
+
+  <!-- 提示 -->
+  <view class="tip" wx:if="{{!loading && profileList.length > 0}}">
+    <text>💡 购票时可选择已保存的个人信息快速填充</text>
+  </view>
+</view>

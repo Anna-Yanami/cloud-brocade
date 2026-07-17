@@ -1,0 +1,98 @@
+/* 页面容器 */
+.container {
+  background-color: #F5F0E6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 100rpx;
+}
+
+/* Logo区域 */
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 80rpx;
+}
+
+.logo {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 30rpx;
+  border-radius: 50%;
+  background-color: #E8DDD0;
+}
+
+.app-name {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #5C4A3A;
+  letter-spacing: 8rpx;
+}
+
+/* 表单区域 */
+.form-section {
+  width: 80%;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  background-color: #FAF7F0;
+  border-radius: 50rpx;
+  margin-bottom: 30rpx;
+  padding: 25rpx 40rpx;
+  border: 1rpx solid #E8E0D5;
+}
+
+.input-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 25rpx;
+}
+
+.input-field {
+  flex: 1;
+  font-size: 30rpx;
+  color: #5C4A3A;
+}
+
+/* 按钮 */
+.login-btn {
+  width: 80%;
+  height: 100rpx;
+  line-height: 100rpx;
+  background: linear-gradient(135deg, #B8860B 0%, #D4A84B 100%);
+  color: #fff;
+  border-radius: 50rpx;
+  font-size: 34rpx;
+  font-weight: 500;
+  margin-top: 60rpx;
+  border: none;
+}
+
+.register-btn {
+  width: 80%;
+  height: 100rpx;
+  line-height: 100rpx;
+  background-color: #FAF7F0;
+  color: #B8860B;
+  border-radius: 50rpx;
+  font-size: 34rpx;
+  margin-top: 30rpx;
+  border: 2rpx solid #B8860B;
+}
+
+/* 链接 */
+.register-link, .login-link {
+  text-align: center;
+  margin-top: 50rpx;
+  font-size: 28rpx;
+  color: #8B7355;
+}
+
+.link {
+  color: #B8860B;
+  margin-left: 10rpx;
+}

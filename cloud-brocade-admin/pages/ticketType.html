@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>票种管理 - 云锦文化后台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <i class="bi bi-gem"></i>
+            <span>云锦文化</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="../index.html">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>仪表盘</span>
+                </a>
+            </li>
+            <li class="menu-header">内容管理</li>
+            <li>
+                <a href="brocade.html">
+                    <i class="bi bi-images"></i>
+                    <span>云锦图鉴</span>
+                </a>
+            </li>
+            <li>
+                <a href="product.html">
+                    <i class="bi bi-shop"></i>
+                    <span>商品管理</span>
+                </a>
+            </li>
+            <li>
+                <a href="article.html">
+                    <i class="bi bi-file-text"></i>
+                    <span>文章管理</span>
+                </a>
+            </li>
+            <li>
+                <a href="banner.html">
+                    <i class="bi bi-collection"></i>
+                    <span>轮播图管理</span>
+                </a>
+            </li>
+            <li class="menu-header">票务管理</li>
+            <li class="active">
+                <a href="ticketType.html">
+                    <i class="bi bi-ticket-perforated"></i>
+                    <span>票种管理</span>
+                </a>
+            </li>
+            <li>
+                <a href="ticketSession.html">
+                    <i class="bi bi-clock"></i>
+                    <span>场次管理</span>
+                </a>
+            </li>
+            <li>
+                <a href="ticketOrder.html">
+                    <i class="bi bi-receipt"></i>
+                    <span>门票订单</span>
+                </a>
+            </li>
+            <li class="menu-header">系统管理</li>
+            <li>
+                <a href="user.html">
+                    <i class="bi bi-people"></i>
+                    <span>用户管理</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <header class="top-navbar">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-sm btn-outline-secondary me-3" id="sidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                <h5 class="mb-0">票种管理</h5>
+            </div>
+            <div class="d-flex align-items-center">
+                <button class="btn btn-primary" onclick="showAddModal()">
+                    <i class="bi bi-plus-lg me-2"></i>添加票种
+                </button>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="container-fluid">
+                <!-- 数据表格 -->
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th width="80">ID</th>
+                                <th>票种名称</th>
+                                <th>价格</th>
+                                <th>描述</th>
+                                <th>排序</th>
+                                <th width="100">状态</th>
+                                <th width="150">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加/编辑模态框 -->
+    <div class="modal fade" id="typeModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">添加票种</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="typeForm">
+                        <input type="hidden" id="typeId">
+                        <div class="mb-3">
+                            <label class="form-label">票种名称 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">价格 <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text">¥</span>
+                                <input type="number" class="form-control" id="price" step="0.01" min="0" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">描述</label>
+                            <textarea class="form-control" id="description" rows="2"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">排序</label>
+                                    <input type="number" class="form-control" id="sortOrder" value="0">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">状态</label>
+                                    <select class="form-select" id="status">
+                                        <option value="1">启用</option>
+                                        <option value="0">禁用</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="saveType()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script>
+        let currentTypeId = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            loadData();
+        });
+
+        async function loadData() {
+            try {
+                const res = await fetch(CONFIG.API_BASE_URL + '/ticket/admin/types', {
+                    headers: { 'Authorization': getToken() }
+                });
+                const data = await res.json();
+                if (data.code === 200) {
+                    renderTable(data.data || []);
+                }
+            } catch (error) {
+                console.error('加载数据失败:', error);
+            }
+        }
+
+        function renderTable(list) {
+            const tbody = document.getElementById('dataTable');
+            if (list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">暂无数据</td></tr>';
+                return;
+            }
+            tbody.innerHTML = list.map(item => `
+                <tr>
+                    <td>${item.id}</td>
+                    <td>${item.name}</td>
+                    <td><span class="text-danger fw-bold">¥${parseFloat(item.price).toFixed(2)}</span></td>
+                    <td>${item.description || '-'}</td>
+                    <td>${item.sortOrder}</td>
+                    <td><span class="badge ${item.status === 1 ? 'bg-success' : 'bg-secondary'}">${item.status === 1 ? '启用' : '禁用'}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary me-1" onclick="editType(${item.id})">编辑</button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteType(${item.id})">删除</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function showAddModal() {
+            document.getElementById('modalTitle').textContent = '添加票种';
+            document.getElementById('typeForm').reset();
+            document.getElementById('typeId').value = '';
+            new bootstrap.Modal(document.getElementById('typeModal')).show();
+        }
+
+        async function editType(id) {
+            try {
+                const res = await fetch(CONFIG.API_BASE_URL + '/ticket/admin/types', {
+                    headers: { 'Authorization': getToken() }
+                });
+                const data = await res.json();
+                if (data.code === 200) {
+                    const item = data.data.find(t => t.id === id);
+                    if (item) {
+                        document.getElementById('modalTitle').textContent = '编辑票种';
+                        document.getElementById('typeId').value = item.id;
+                        document.getElementById('name').value = item.name;
+                        document.getElementById('price').value = item.price;
+                        document.getElementById('description').value = item.description || '';
+                        document.getElementById('sortOrder').value = item.sortOrder;
+                        document.getElementById('status').value = item.status;
+                        new bootstrap.Modal(document.getElementById('typeModal')).show();
+                    }
+                }
+            } catch (error) {
+                console.error('获取数据失败:', error);
+            }
+        }
+
+        async function saveType() {
+            const id = document.getElementById('typeId').value;
+            const data = {
+                name: document.getElementById('name').value,
+                price: parseFloat(document.getElementById('price').value),
+                description: document.getElementById('description').value,
+                sortOrder: parseInt(document.getElementById('sortOrder').value) || 0,
+                status: parseInt(document.getElementById('status').value)
+            };
+
+            try {
+                const url = CONFIG.API_BASE_URL + '/ticket/admin/types';
+                const method = id ? 'PUT' : 'POST';
+                if (id) data.id = parseInt(id);
+
+                const res = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': getToken()
+                    },
+                    body: JSON.stringify(data)
+                });
+                const result = await res.json();
+                if (result.code === 200) {
+                    bootstrap.Modal.getInstance(document.getElementById('typeModal')).hide();
+                    loadData();
+                    alert('保存成功');
+                } else {
+                    alert(result.message || '保存失败');
+                }
+            } catch (error) {
+                console.error('保存失败:', error);
+                alert('保存失败');
+            }
+        }
+
+        async function deleteType(id) {
+            if (!confirm('确定要删除该票种吗？')) return;
+
+            try {
+                const res = await fetch(CONFIG.API_BASE_URL + '/ticket/admin/types/' + id, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': getToken() }
+                });
+                const result = await res.json();
+                if (result.code === 200) {
+                    loadData();
+                    alert('删除成功');
+                } else {
+                    alert(result.message || '删除失败');
+                }
+            } catch (error) {
+                console.error('删除失败:', error);
+                alert('删除失败');
+            }
+        }
+    </script>
+</body>
+</html>
